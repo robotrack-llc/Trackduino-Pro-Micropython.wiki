@@ -8,7 +8,7 @@
 
 ## Особенности платформы `PlumPX32`
 
-![PlumPX32 description scheme](https://github.com/robotrack-llc/PlumPX32-Micropython/raw/master/img/plumpx-schematic-description.png)
+![PlumPX32 description scheme](../raw/master/img/plumpx-schematic-description.png)
 
 1. Встроенный модуль **Bluetooth**;
 2. Микроконтроллер `STM32F407VGT6`;
@@ -55,8 +55,8 @@
 # `PlumPX32 MicroPython API`
 
 API `PlumPX32` для `MicroPython` представляет собой надстройку над загруженной в платформу прошивкой, позволяющей с удобством и простотой программировать платформу для использования устройств и программных компонентов `Роботрек`. Комплект надстройки содержит в себе следующие компоненты:
-- Скрипт [`boot.py`](https://github.com/robotrack-llc/PlumPX32-Micropython/blob/master/PYBFLASH/boot.py), описывающий поведение платформы сразу после загрузки. По умолчанию основная задача данного скрипта — запустить основной скрипт;
-- Скрипт [`main.py`](https://github.com/robotrack-llc/PlumPX32-Micropython/blob/master/PYBFLASH/main.py), описывающий логику работы робота, управляемого платформой;
+- Скрипт [`boot.py`](../blob/master/PYBFLASH/boot.py), описывающий поведение платформы сразу после загрузки. По умолчанию основная задача данного скрипта — запустить основной скрипт;
+- Скрипт [`main.py`](../blob/master/PYBFLASH/main.py), описывающий логику работы робота, управляемого платформой;
 - Файл конфигурации `pybcdc.ini`, содержащий данные настроек платформы для использования с ПК под управлением ОС `Windows`.
 - Модуль `plumpx32`, содержащий:
   - Модуль `executor` — [набор модулей драйверов для исполнительных устройств](./Исполнители) `Роботрек`;
@@ -67,7 +67,7 @@ API `PlumPX32` для `MicroPython` представляет собой надс
 ## Обновление API
 
 Для обновления API платформы необходимо:
-1. Скачать архив с [последней версией](https://github.com/robotrack-llc/PlumPX32-Micropython/releases/latest) API;
+1. Скачать архив с [последней версией](../releases/latest) API;
 2. Распаковать архив;
 3. Отформатировать устройство `PYBFLASH`;
 4. Скопировать файлы из директории `./PYBFLASH` распакованного архива на устройство `PYBFLASH`.
