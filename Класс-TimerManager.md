@@ -1,7 +1,3 @@
-[English version](./TimerManager)
-
----
-
 # Класс `TimerManager`
 
 Этот класс управляет выдачей доступных таймеров и каналов для пинов, поддерживающих **ШИМ**.
@@ -17,7 +13,7 @@ TimerManager()
 ## Конструктор
 
 ```python
-class plumpx32.common.TimerManager()
+class trackduino.common.TimerManager()
 ```
 
 ## Методы

@@ -2,7 +2,7 @@
 
 ---
 
-# `plumpx32.common` package
+# `trackduino.common` package
 
 This package consists of common usage functions and classes which make your Micropython programming easier.
 
@@ -112,4 +112,4 @@ Returns:
 - The average value of `iterable`
 
 ## Classes
-- [`ReferencableVariable`](https://github.com/robotrack-llc/PlumPX32-Micropython/wiki/ReferencableVariable)
+- [`ReferencableVariable`](https://github.com/robotrack-llc/Trackduino Pro-Micropython/wiki/ReferencableVariable)

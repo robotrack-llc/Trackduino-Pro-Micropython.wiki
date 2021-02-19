@@ -24,7 +24,7 @@
 
 ## Конструктор
 
-`class plumpx32.common.ReferencableVariable(value)`
+`class trackduino.common.ReferencableVariable(value)`
 
 ### Параметры
 
