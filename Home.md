@@ -1,14 +1,10 @@
-[English version](https://github.com/robotrack-llc/PlumPX32-Micropython/wiki)
+# Trackduino Pro
 
----
+**Trackduino Pro** — это современная многофункциональная микроконтроллерная платформа на базе микроконтроллера `STM32F407VGT6`.
 
-# PlumPX32
+## Особенности платформы `Trackduino Pro`
 
-**PlumPX32** — это современная многофункциональная микроконтроллерная платформа на базе микроконтроллера `STM32F407VGT6`.
-
-## Особенности платформы `PlumPX32`
-
-![PlumPX32 description scheme](../raw/master/img/plumpx-schematic-description.png)
+![Trackduino Pro description scheme](../raw/master/img/trackduino-pro-schematic-description.png)
 
 1. Встроенный модуль **Bluetooth**;
 2. Микроконтроллер `STM32F407VGT6`;
@@ -42,23 +38,23 @@
 - `RTC` (часы реального времени);
 - Корпус `LQFP100` (100 ножек).
 
-## Особенности версии `PlumPX32` для языка программирования `Python`
+## Особенности версии `Trackduino Pro` для языка программирования `Python`
 
-Прошивка платформы `PlumPX32` для программирования на языке `Python` состоит из встроенного интерпретатора языка `MicroPython`.
+Прошивка платформы `Trackduino Pro` для программирования на языке `Python` состоит из встроенного интерпретатора языка `MicroPython`.
 
 `MicroPython` — это  реализация языка программирования `Python 3`, включающая основную часть подмножества стандартной библиотеки `Python` и оптимизированная для работы на микроконтроллерах.
 
-Версия `MicroPython` для `PlumPX32` базируется на прошивке `MicroPython for PyBoard`. Ознакомиться с документацией к ней вы можете на [официальном сайте](http://docs.micropython.org/en/latest/pyboard/quickref.html).
+Версия `MicroPython` для `Trackduino Pro` базируется на прошивке `MicroPython for PyBoard`. Ознакомиться с документацией к ней вы можете на [официальном сайте](http://docs.micropython.org/en/latest/pyboard/quickref.html).
 
 Для программирования платформы на языке `Python` необходимо [установить драйвер](./Установка-драйвера). После успешной установки драйвера и подключения платформы к компьютеру в правильном режиме платформа отобразится на компьютере как съемное устройство с именем `PYBFLASH`.
 
-# `PlumPX32 MicroPython API`
+# `Trackduino Pro MicroPython API`
 
-API `PlumPX32` для `MicroPython` представляет собой надстройку над загруженной в платформу прошивкой, позволяющей с удобством и простотой программировать платформу для использования устройств и программных компонентов `Роботрек`. Комплект надстройки содержит в себе следующие компоненты:
+API `Trackduino Pro` для `MicroPython` представляет собой надстройку над загруженной в платформу прошивкой, позволяющей с удобством и простотой программировать платформу для использования устройств и программных компонентов `Роботрек`. Комплект надстройки содержит в себе следующие компоненты:
 - Скрипт [`boot.py`](../blob/master/PYBFLASH/boot.py), описывающий поведение платформы сразу после загрузки. По умолчанию основная задача данного скрипта — запустить основной скрипт;
 - Скрипт [`main.py`](../blob/master/PYBFLASH/main.py), описывающий логику работы робота, управляемого платформой;
 - Файл конфигурации `pybcdc.ini`, содержащий данные настроек платформы для использования с ПК под управлением ОС `Windows`.
-- Модуль `plumpx32`, содержащий:
+- Модуль `trackduino`, содержащий:
   - Модуль `executor` — [набор модулей драйверов для исполнительных устройств](./Исполнители) `Роботрек`;
   - Модуль `sensor` — [набор модулей драйверов для датчиков](./Датчики) `Роботрек`;
   - Файл `common.py` — [набор общих функций и классов](./Общие-функции-и-классы), используемых в других модулях и упрощающих программирование платформы;
@@ -69,8 +65,8 @@ API `PlumPX32` для `MicroPython` представляет собой надс
 Для обновления API платформы необходимо:
 1. Скачать архив с [последней версией](../releases/latest) API;
 2. Распаковать архив;
-3. Отформатировать устройство `PLUMPX32`;
-4. Скопировать файлы из распакованного архива на устройство `PLUMPX32`.
+3. Отформатировать устройство `TRACKDUINO-PRO32`;
+4. Скопировать файлы из распакованного архива на устройство `TRACKDUINO-PRO32`.
 
 ## Поддержка устройств и программных компонентов `Роботрек`
 
@@ -115,7 +111,7 @@ API `PlumPX32` для `MicroPython` представляет собой надс
 
 В боковой панели вы можете увидеть структуру **Wiki** — в ней в иерархическом порядке находятся ссылки на модули **API**, а также на полезные статьи:
 
-- [`plumpx32`](./Home) — домашняя страница
+- [`trackduino`](./Home) — домашняя страница
   - [`executor`](./Исполнители) — пакет **API** исполнительных устройств
     - [`audiotrack`](./Аудиотрек) — **API** **Аудиотрек**
     - [`display`](./Дисплей) — **API** дисплея
@@ -151,7 +147,7 @@ API `PlumPX32` для `MicroPython` представляет собой надс
 ### Участки кода
 
 ```python
-from plumpx32.executor.motor import M1, M3
+from trackduino.executor.motor import M1, M3
 
 M1().run()
 M3().run(50)
@@ -172,7 +168,7 @@ True
 ### Конструкторы классов
 
 ```python
-class plumpx32.<device_type>.<package_name>.<class_name>(<argument1> [, <argument2>])
+class trackduino.<device_type>.<package_name>.<class_name>(<argument1> [, <argument2>])
 ```
 
 Здесь:
@@ -198,21 +194,18 @@ class plumpx32.<device_type>.<package_name>.<class_name>(<argument1> [, <argumen
 
 Все описанные в данном **Wiki** драйвера устройств (датчики, исполнители и общие пакеты `common.py` и `pins.py`) обязательно должны быть импортированы при их использовании. Хорошим тоном считается импортирование только необходимых классов.
 
-При импортировании необходимо указывать полный путь к пакету. Например, чтобы импортировать класс `Plumpx32Pin` из пакета `pins.py` необходимо написать следующий код:
+При импортировании необходимо указывать полный путь к пакету. Например, чтобы импортировать класс `Pin` из модуля `pin.py` необходимо написать следующий код:
 
 ```python
-from plumpx32.pins import Plumpx32Pin as Pins
+from trackduino.pin import Pin
 ```
-
-> В этом примере был использован элиасинг — сопоставление нового имени существующему объекту.
-> После такого импортирования вы сможете обращаться к классу `Plumpx32Pin` по более короткому и удобному имени — `Pins`.
 
 ### Примеры
 
 #### 1. Использование моторов **M1** и **M3**
 
 ```python
-from plumpx32.executor.motor import M1, M3
+from trackduino.executor.motor import M1, M3
 
 M1().run() # запустить с встроенным значением мощности
 M3().run(50) # запустить в половину мощности
@@ -221,8 +214,8 @@ M3().run(50) # запустить в половину мощности
 #### 2. Использование встроенной кнопки *ВЛЕВО* и встроенного светодиода
 
 ```python
-from plumpx32.sensor.button import ButtonLeft
-from plumpx32.executor.led import BuiltinLED
+from trackduino.sensor.button import ButtonLeft
+from trackduino.executor.led import BuiltinLED
 
 if ButtonLeft().pressed():
     BuiltinLED().on(BuiltinLED().Color.GREEN)
@@ -233,14 +226,14 @@ else:
 #### 3. Использование инфракрасного датчика и дисплея
 
 ```python
-from plumpx32.sensor.ir import IRSensor
-from plumpx32.executor.display import Display
-from plumpx32.pins import Plumpx32Pin as Pins
-from plumpx32.common import amap
+from trackduino.sensor.ir import IRSensor
+from trackduino.executor.display import Display
+from trackduino.pin import Pin
+from trackduino.common import amap
 from pyb import delay
 
-display = Display(Pins.UART.UART1)
-irs = IRSensor(Pins.In.IN1)
+display = Display(Pin.UART.UART1)
+irs = IRSensor(Pin.In.IN1)
 
 while True:
     brightness = int(amap(irs.read(), 0, 1023, 255, 0))
@@ -250,7 +243,7 @@ while True:
     delay(100)
 ```
 
-# Программирование платформы `PlumPX32`
+# Программирование платформы `Trackduino Pro`
 
 `Python` — скриптовый язык с последовательным исполнением инструкций. Если вы привыкли программировать контроллеры на `Arduino`, то вы знаете, что там используются встроенные функции `setup()` и `loop()`:
 - `setup()` используется для начальной настройки и инициализации используемых в дальнейшей программе объектов. Обычно эта функция выполняется единожды в начале работы программы, после чего управление передается функции `loop()`;
@@ -281,7 +274,7 @@ while True:
 По умолчанию, логика работы платформы находится в скрипте `main.py`, однако, вы можете программировать логику в скрипте с другим названием. Например, пусть логика работы вашей программы сохранена в файле `my_script.py` со следующим содержанием:
 
 ```python
-from plumpx32.executor.motor import M1
+from trackduino.executor.motor import M1
 from pyb import delay
 
 
